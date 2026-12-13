@@ -1,5 +1,5 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 76d52cb54d5459fb58d66dda60e627022ae4c3f241d919e7d173eaf568662925
-# Beispiel: Dashboard-Karte (Notification Center 1.2.1)
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): de64fc7602d4d4edc1a6c682f3a9b90c88926f28959ae6a2a759e635bb1d666a
+# Beispiel: Dashboard-Karte (Notification Center 1.2.2)
 type: custom:notification-center-card
 title: Notification Center
 show_title: true

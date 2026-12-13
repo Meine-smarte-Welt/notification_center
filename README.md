@@ -1,5 +1,12 @@
 🇩🇪 Deutsch · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · [🇫🇷 Français](README.fr.md) · [🇪🇸 Español](README.es.md)
 
+[![YouTube abonnieren](https://img.shields.io/badge/YouTube-Abonnieren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Folgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Folgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Folgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lesen-3b6642)](https://meinesmartewelt.de)
+[![Unterstützen](https://img.shields.io/badge/Unterst%C3%BCtzen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Notification Center
 
 <p align="center">
@@ -228,11 +235,13 @@ Die großen Attribute werden nicht in der Langzeitdatenbank gespeichert.
 
 ## Versionsanzeige und Update-Hinweis
 
-Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.1 · Integration 1.2.1`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
+Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.2 · Integration 1.2.2`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
 
 ## Einstellungen (Zahnrad)
 
 Feste Reihenfolge der Akkordeons: **App-Version** · **Quellen** · **Optionen** (Lautlos-Modus, Zustellung) · **Wartung** (Testmeldung, alle quittieren, Verlauf leeren, jeweils mit Zwei-Klick-Bestätigung) · **Ereignisse** (Protokoll seit Start, ohne Inhalte). Ändern dürfen nur Administratoren. Dazu kommen **Importe** (Regeln anlegen, bearbeiten, löschen) und je Quelle die **Stufen-Auswahl** je Meldungsart sowie die **Popup-Karte** (Lovelace-Karte als YAML, einfach den Code aus dem Karteneditor einfügen).
+
+Neu in 1.2.2: Am Ende der Einstellungen stehen „Rückmeldung geben“, „Wunsch vorschlagen“, die Liste der experimentellen Funktionen (derzeit keine) und der Bereich „Meine smarte Welt“ (YouTube, Social Media, Blog, Tickets, Unterstützen). Setup und Optionen zeigen einen Abo-Hinweis.
 
 ## Android-Widget
 
@@ -249,6 +258,15 @@ Unter der Liste lassen sich Scripts, Script-Blueprints und Automations-Blueprint
 - Meldungen enthalten keine Zugangsdaten; Texte, Namen und Rufnummern landen nicht im Log und nicht in der Diagnose.
 - Riskante Aktionen verlangen zwei Klicks statt eines Browser-Dialogs.
 - Der Release-Link wird nur angezeigt, wenn er mit `https://github.com/` beginnt.
+
+## Rückmeldung und Datenschutz
+
+- Rückmeldungen gehen an `https://feedback.meinesmartewelt.de/`. Gesendet wird **nur nach Deinem Klick** auf „Senden“ bzw. „Absenden“.
+- Der grüne Haken sendet Projekt, Version, Funktionsschlüssel und die Home-Assistant-Version. Das Fenster zeigt vorher genau diese Angaben.
+- Rotes Kreuz, „Rückmeldung geben“ und „Wunsch vorschlagen“ öffnen die Seite in einem Fenster. **Das Popup lädt erst nach einem Klick die Seite auf feedback.meinesmartewelt.de.** Dort kannst Du Text und Bilder hinzufügen.
+- Es werden keine Namen, Entitäts-IDs, Adressen oder Protokolle automatisch mitgeschickt.
+- Ob Du zu einer Funktion schon eine Rückmeldung gegeben hast, merkt sich Home Assistant in Deinen Benutzerdaten (`frontend/user_data`, Schlüssel `notification_center_feedback`), nur für die aktuelle Version.
+- Tickets und Hilfe: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Bekannte Einschränkungen
 
@@ -282,6 +300,12 @@ Unter der Liste lassen sich Scripts, Script-Blueprints und Automations-Blueprint
 Jede `.py`, `.js` und `.yaml` beginnt mit einem SHA256-Header (Inhalt ab Zeile 2). Prüfen mit `tail -n +2 datei.py | sha256sum`. Die Prüfsummen der JSON-Dateien stehen in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Versionshistorie
+
+### 1.2.2
+
+- Neu: **Rückmeldung und „Meine smarte Welt“** am Ende der Einstellungen (Zahnrad): „Rückmeldung geben“, „Wunsch vorschlagen“, Liste der experimentellen Funktionen (derzeit keine), Links zu Kanal, Social Media, Blog, Tickets und Unterstützen. Gesendet wird nur nach Deinem Klick.
+- Neu: Abo-Hinweis im Einrichtungs- und Optionsdialog, Schaltflächen und Abschnitt „Rückmeldung und Datenschutz“ in der README, `EXPERIMENTELL.md` (derzeit keine experimentellen Funktionen), Release-Workflow.
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.1
 

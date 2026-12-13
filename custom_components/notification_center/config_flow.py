@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b959ac4980b4b237f99df2246f5d42cad36826431f63c1bc6b76b83519b4ec04
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 6499be6bbb1f5614671c892b7d787627a1e2267e5c14b5bcef64ec813648268f
 """Config Flow für das Notification Center.
 
 Es gibt keine Zugangsdaten zu erfassen - die Integration liest ausschliesslich
@@ -30,6 +30,8 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .const import (
+    LINKTREE_URL,
+    YOUTUBE_URL,
     CONF_CRITICAL_BYPASS,
     CONF_DELIVERY,
     CONF_HISTORY_DAYS,
@@ -57,6 +59,10 @@ from .update_check import describe
 _NOTIFY_NON_TARGETS = {"send_message", "persistent_notification"}
 
 
+# Hinweis mit Abo-Link und Linktree; die URLs stehen nicht in den Übersetzungen.
+_HINT = {"abo_url": YOUTUBE_URL, "linktree_url": LINKTREE_URL}
+
+
 class NotificationCenterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Config Flow für notification_center."""
 
@@ -82,7 +88,7 @@ class NotificationCenterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 title="Notification Center", data={}
             )
 
-        return self.async_show_form(step_id="user")
+        return self.async_show_form(step_id="user", description_placeholders=_HINT)
 
 
 class NotificationCenterOptionsFlow(config_entries.OptionsFlow):
@@ -179,7 +185,7 @@ class NotificationCenterOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_menu(
             step_id="init",
             menu_options=menu,
-            description_placeholders={"version": VERSION, "update_info": info},
+            description_placeholders={"version": VERSION, "update_info": info, **_HINT},
         )
 
     async def async_step_settings(

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Set up Notification Center",
-        "description": "Creates five sensors: messages, notifications, updates, repairs and profiles. No credentials are needed, only one instance can be set up. Recipient profiles, silent mode and delivery are set afterwards under “Configure”."
+        "description": "Creates five sensors: messages, notifications, updates, repairs and profiles. No credentials are needed, only one instance can be set up. Recipient profiles, silent mode and delivery are set afterwards under “Configure”.\n\nLike this integration? Subscribe to the channel: {abo_url} · Support: {linktree_url}"
       }
     },
     "abort": {
@@ -14,7 +14,7 @@
     "step": {
       "init": {
         "title": "Notification Center",
-        "description": "Version {version}. {update_info}\n\nA profile bundles a name and a notification target. When you switch phones, only the profile's target changes - cards and automations stay untouched.",
+        "description": "Version {version}. {update_info}\n\nA profile bundles a name and a notification target. When you switch phones, only the profile's target changes - cards and automations stay untouched.\n\nLike this integration? Subscribe to the channel: {abo_url} · Support: {linktree_url}",
         "menu_options": {
           "add_recipient": "Add profile",
           "edit_recipient": "Edit profile",

@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · 🇬🇧 English · [🇳🇱 Nederlands](README.nl.md) · [🇫🇷 Français](README.fr.md) · [🇪🇸 Español](README.es.md)
 
+[![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Follow-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Read-3b6642)](https://meinesmartewelt.de)
+[![Support](https://img.shields.io/badge/Support-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Notification Center
 
 <p align="center">
@@ -224,11 +231,13 @@ The large attributes are not stored in the long-term database.
 
 ## Version display and update notice
 
-The version appears in three places: in the cog (App version), at the top of the card editor (`Card 1.2.1 · Integration 1.2.1`) and in the options dialog. The integration asks `api.github.com` at start and every 12 hours. New version → orange notice, “↑” at the cog; card and integration with different versions (browser cache) → also orange; GitHub unreachable → “Check not possible”, the card keeps working.
+The version appears in three places: in the cog (App version), at the top of the card editor (`Card 1.2.2 · Integration 1.2.2`) and in the options dialog. The integration asks `api.github.com` at start and every 12 hours. New version → orange notice, “↑” at the cog; card and integration with different versions (browser cache) → also orange; GitHub unreachable → “Check not possible”, the card keeps working.
 
 ## Settings (cog)
 
 Fixed order of the accordions: **App version** · **Sources** · **Options** (silent mode, delivery) · **Maintenance** (test message, acknowledge all, clear history, each with two-click confirmation) · **Events** (log since start, without contents). Only administrators can change things. Also **Imports** (create, edit, delete rules) and, per source, the **level choice** per message type and the **popup card** (Lovelace card as YAML, just paste the code from the card editor).
+
+New in 1.2.2: at the end of the settings you find “Give feedback”, “Suggest a wish”, the list of experimental features (none at the moment) and the “Meine smarte Welt” section (YouTube, social media, blog, tickets, support). Setup and options show a subscribe hint.
 
 ## Android widget
 
@@ -245,6 +254,15 @@ Below the list you can click together scripts, script blueprints and automation 
 - Messages contain no credentials; texts, names and phone numbers do not end up in the log or diagnostics.
 - Risky actions need two clicks instead of a browser dialog.
 - The release link is only shown if it starts with `https://github.com/`.
+
+## Feedback and privacy
+
+- Feedback goes to `https://feedback.meinesmartewelt.de/`. Something is sent **only after you click** "Send" or "Submit".
+- The green check mark sends the project, version, feature key and the Home Assistant version. The window shows exactly these details beforehand.
+- The red cross, "Give feedback" and "Suggest a wish" open the page in a window. **The popup only loads feedback.meinesmartewelt.de after a click.** There you can add text and images.
+- No names, entity IDs, addresses or logs are sent automatically.
+- Whether you already gave feedback on a feature is remembered by Home Assistant in your user data (`frontend/user_data`, key `notification_center_feedback`), for the current version only.
+- Tickets and help: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Known limitations
 
@@ -278,6 +296,12 @@ Below the list you can click together scripts, script blueprints and automation 
 Every `.py`, `.js` and `.yaml` starts with a SHA256 header (content from line 2). Verify with `tail -n +2 file.py | sha256sum`. Checksums of the JSON files are in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Version history
+
+### 1.2.2
+
+- New: **Feedback and “Meine smarte Welt”** at the end of the settings (cog): “Give feedback”, “Suggest a wish”, list of experimental features (none at the moment), links to channel, social media, blog, tickets and support. Something is only sent after your click.
+- New: subscribe hint in the setup and options dialog, buttons and a “Feedback and privacy” section in the README, `EXPERIMENTELL.md` (no experimental features at the moment), release workflow.
+- After the update restart Home Assistant and clear the browser cache (Ctrl+F5)
 
 ### 1.2.1
 

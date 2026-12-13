@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · 🇫🇷 Français · [🇪🇸 Español](README.es.md)
 
+[![S’abonner sur YouTube](https://img.shields.io/badge/YouTube-S’abonner-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Suivre-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Suivre-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Suivre-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lire-3b6642)](https://meinesmartewelt.de)
+[![Soutenir](https://img.shields.io/badge/Soutenir-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Notification Center
 
 <p align="center">
@@ -224,11 +231,13 @@ Les grands attributs ne sont pas stockés dans la base de données à long terme
 
 ## Affichage de la version et avis de mise à jour
 
-La version apparaît à trois endroits : dans la roue dentée (Version de l’application), en haut de l’éditeur de la carte (`Carte 1.2.1 · Intégration 1.2.1`) et dans la boîte de dialogue des options. L’intégration interroge `api.github.com` au démarrage puis toutes les 12 heures. Nouvelle version → avis orange, « ↑ » sur la roue dentée ; carte et intégration de versions différentes (cache du navigateur) → orange aussi ; GitHub inaccessible → « Vérification impossible », la carte continue de fonctionner.
+La version apparaît à trois endroits : dans la roue dentée (Version de l’application), en haut de l’éditeur de la carte (`Carte 1.2.2 · Intégration 1.2.2`) et dans la boîte de dialogue des options. L’intégration interroge `api.github.com` au démarrage puis toutes les 12 heures. Nouvelle version → avis orange, « ↑ » sur la roue dentée ; carte et intégration de versions différentes (cache du navigateur) → orange aussi ; GitHub inaccessible → « Vérification impossible », la carte continue de fonctionner.
 
 ## Paramètres (roue dentée)
 
 Ordre fixe des accordéons : **Version de l’application** · **Sources** · **Options** (mode silencieux, distribution) · **Maintenance** (message de test, tout acquitter, vider l’historique, chacun avec confirmation en deux clics) · **Événements** (journal depuis le démarrage, sans contenu). Seuls les administrateurs peuvent modifier. S’y ajoutent les **Imports** (créer, modifier, supprimer des règles) et, par source, le **choix du niveau** par type de message ainsi que la **carte popup** (carte Lovelace en YAML, colle simplement le code de l’éditeur de carte).
+
+Nouveau en 1.2.2 : à la fin des paramètres se trouvent « Donner un retour », « Proposer un souhait », la liste des fonctions expérimentales (aucune pour l’instant) et la section « Meine smarte Welt » (YouTube, réseaux sociaux, blog, tickets, soutenir). La configuration et les options affichent une invitation à s’abonner.
 
 ## Widget Android
 
@@ -245,6 +254,15 @@ Sous la liste, tu peux assembler des scripts, des blueprints de script et des bl
 - Les messages ne contiennent aucun identifiant ; textes, noms et numéros de téléphone n’arrivent ni dans le journal ni dans le diagnostic.
 - Les actions risquées demandent deux clics au lieu d’une boîte de dialogue du navigateur.
 - Le lien de version n’est affiché que s’il commence par `https://github.com/`.
+
+## Retour d’expérience et confidentialité
+
+- Les retours vont à `https://feedback.meinesmartewelt.de/`. Rien n’est envoyé **qu’après ton clic** sur « Envoyer ».
+- La coche verte envoie le projet, la version, la clé de la fonction et la version de Home Assistant. La fenêtre affiche d’abord exactement ces données.
+- La croix rouge, « Donner un retour » et « Proposer un souhait » ouvrent la page dans une fenêtre. **La fenêtre ne charge feedback.meinesmartewelt.de qu’après un clic.** Tu peux y ajouter du texte et des images.
+- Aucun nom, ID d’entité, adresse ni journal n’est envoyé automatiquement.
+- Home Assistant retient dans tes données utilisateur (`frontend/user_data`, clé `notification_center_feedback`) si tu as déjà donné un retour sur une fonction, uniquement pour la version actuelle.
+- Tickets et aide : [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Limitations connues
 
@@ -278,6 +296,12 @@ Sous la liste, tu peux assembler des scripts, des blueprints de script et des bl
 Chaque `.py`, `.js` et `.yaml` commence par un en-tête SHA256 (contenu à partir de la ligne 2). Vérifier avec `tail -n +2 fichier.py | sha256sum`. Les sommes de contrôle des fichiers JSON sont dans [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Historique des versions
+
+### 1.2.2
+
+- Nouveau : **retours et « Meine smarte Welt »** à la fin des paramètres (roue dentée) : « Donner un retour », « Proposer un souhait », liste des fonctions expérimentales (aucune pour l’instant), liens vers la chaîne, les réseaux sociaux, le blog, les tickets et le soutien. Rien n’est envoyé qu’après ton clic.
+- Nouveau : invitation à s’abonner dans la configuration et les options, boutons et section « Retour d’expérience et confidentialité » dans le README, `EXPERIMENTELL.md` (aucune fonction expérimentale pour l’instant), workflow de release.
+- Après la mise à jour, redémarre Home Assistant et vide le cache du navigateur (Ctrl+F5)
 
 ### 1.2.1
 

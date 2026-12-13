@@ -1,6 +1,12 @@
 # Versionshistorie
 
-> Neueste Version zuerst. Die Einträge 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+> Neueste Version zuerst. Die Einträge 1.2.2, 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+
+### 1.2.2 - Rückmeldung und „Meine smarte Welt“ in der Karte
+
+- **Neu:** Am Ende der Einstellungen (Zahnrad) „Rückmeldung geben“, „Wunsch vorschlagen“, Liste der experimentellen Funktionen (derzeit keine) und der Bereich „Meine smarte Welt“. Gesendet wird nur nach einem Klick; Home Assistant merkt sich in den Benutzerdaten (`frontend/user_data`, Schlüssel `notification_center_feedback`), zu welcher Funktion schon eine Rückmeldung gegeben wurde.
+- **Neu:** Abo-Hinweis (`abo_url`, `linktree_url` als Platzhalter) im Einrichtungs- und Optionsdialog; Schaltflächen und Datenschutz-Abschnitt in den READMEs; `EXPERIMENTELL.md`; Release-Workflow.
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.1 - Push-Rückhaltung nach Neustart, Fehler im Optionen-Dialog
 

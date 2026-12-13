@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Configurer Notification Center",
-        "description": "Crée cinq capteurs : messages, notifications, mises à jour, réparations et profils. Aucun identifiant n’est nécessaire, une seule instance est possible. Les profils de destinataires, le mode silencieux et la distribution se règlent ensuite sous « Configurer »."
+        "description": "Crée cinq capteurs : messages, notifications, mises à jour, réparations et profils. Aucun identifiant n’est nécessaire, une seule instance est possible. Les profils de destinataires, le mode silencieux et la distribution se règlent ensuite sous « Configurer ».\n\nVous aimez l’intégration ? Abonnez-vous à la chaîne : {abo_url} · Soutenir : {linktree_url}"
       }
     },
     "abort": {
@@ -14,7 +14,7 @@
     "step": {
       "init": {
         "title": "Notification Center",
-        "description": "Version {version}. {update_info}\n\nUn profil regroupe un nom et une cible de notification. Si tu changes de téléphone, seule la cible du profil change - la carte et les automatisations restent intactes.",
+        "description": "Version {version}. {update_info}\n\nUn profil regroupe un nom et une cible de notification. Si tu changes de téléphone, seule la cible du profil change - la carte et les automatisations restent intactes.\n\nVous aimez l’intégration ? Abonnez-vous à la chaîne : {abo_url} · Soutenir : {linktree_url}",
         "menu_options": {
           "add_recipient": "Ajouter un profil",
           "edit_recipient": "Modifier un profil",

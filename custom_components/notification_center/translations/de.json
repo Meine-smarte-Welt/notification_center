@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Notification Center einrichten",
-        "description": "Legt fünf Sensoren an: Meldungen, Benachrichtigungen, Updates, Reparaturen und Profile. Es sind keine Zugangsdaten nötig, es kann nur eine Instanz eingerichtet werden. Empfänger-Profile, Lautlos-Modus und Zustellung stellst du danach unter „Konfigurieren“ ein."
+        "description": "Legt fünf Sensoren an: Meldungen, Benachrichtigungen, Updates, Reparaturen und Profile. Es sind keine Zugangsdaten nötig, es kann nur eine Instanz eingerichtet werden. Empfänger-Profile, Lautlos-Modus und Zustellung stellst du danach unter „Konfigurieren“ ein.\n\nGefällt dir die Integration? Abonniere den Kanal: {abo_url} · Unterstützen: {linktree_url}"
       }
     },
     "abort": {
@@ -14,7 +14,7 @@
     "step": {
       "init": {
         "title": "Notification Center",
-        "description": "Version {version}. {update_info}\n\nEin Profil bündelt Name und Benachrichtigungsziel. Wechselst du das Smartphone, änderst du nur das Ziel des Profils - Karte und Automationen bleiben unverändert.",
+        "description": "Version {version}. {update_info}\n\nEin Profil bündelt Name und Benachrichtigungsziel. Wechselst du das Smartphone, änderst du nur das Ziel des Profils - Karte und Automationen bleiben unverändert.\n\nGefällt dir die Integration? Abonniere den Kanal: {abo_url} · Unterstützen: {linktree_url}",
         "menu_options": {
           "add_recipient": "Profil hinzufügen",
           "edit_recipient": "Profil bearbeiten",

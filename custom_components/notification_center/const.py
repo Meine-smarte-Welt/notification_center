@@ -1,8 +1,12 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 63c4b99969c34ff82f506250b7b6c32ffe663e19e79a432565464bc679656ad2
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): dc25a7b82aa8593e1a8e7223667af446b2a0b9f34381108cfed9186ad8a7171e
 """Konstanten für das Notification Center."""
 
 DOMAIN = "notification_center"
-VERSION = "1.2.1"
+VERSION = "1.2.2"
+
+# Hinweis mit Abo-Link und Linktree in Einrichtung und Optionen (Regelwerk 12, Teil 0.13).
+YOUTUBE_URL = "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1"
+LINKTREE_URL = "https://meinesmartewelt.de/linktree"
 GITHUB_OWNER = "Meine-smarte-Welt"
 GITHUB_REPO = "notification_center"
 GITHUB_URL = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}"

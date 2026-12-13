@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Configurar Notification Center",
-        "description": "Crea cinco sensores: mensajes, notificaciones, actualizaciones, reparaciones y perfiles. No se necesitan credenciales y solo se puede configurar una instancia. Los perfiles de destinatarios, el modo silencioso y la entrega se ajustan después en «Configurar»."
+        "description": "Crea cinco sensores: mensajes, notificaciones, actualizaciones, reparaciones y perfiles. No se necesitan credenciales y solo se puede configurar una instancia. Los perfiles de destinatarios, el modo silencioso y la entrega se ajustan después en «Configurar».\n\n¿Te gusta la integración? Suscríbete al canal: {abo_url} · Apoyar: {linktree_url}"
       }
     },
     "abort": {
@@ -14,7 +14,7 @@
     "step": {
       "init": {
         "title": "Notification Center",
-        "description": "Versión {version}. {update_info}\n\nUn perfil agrupa un nombre y un destino de notificación. Si cambias de teléfono, solo cambia el destino del perfil: la tarjeta y las automatizaciones siguen igual.",
+        "description": "Versión {version}. {update_info}\n\nUn perfil agrupa un nombre y un destino de notificación. Si cambias de teléfono, solo cambia el destino del perfil: la tarjeta y las automatizaciones siguen igual.\n\n¿Te gusta la integración? Suscríbete al canal: {abo_url} · Apoyar: {linktree_url}",
         "menu_options": {
           "add_recipient": "Añadir perfil",
           "edit_recipient": "Editar perfil",

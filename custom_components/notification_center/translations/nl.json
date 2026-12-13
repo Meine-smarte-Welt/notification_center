@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Notification Center instellen",
-        "description": "Maakt vijf sensoren aan: meldingen, notificaties, updates, reparaties en profielen. Er zijn geen inloggegevens nodig, er kan maar één instantie worden ingesteld. Ontvangersprofielen, stille modus en bezorging stel je daarna in onder „Configureren”."
+        "description": "Maakt vijf sensoren aan: meldingen, notificaties, updates, reparaties en profielen. Er zijn geen inloggegevens nodig, er kan maar één instantie worden ingesteld. Ontvangersprofielen, stille modus en bezorging stel je daarna in onder „Configureren”.\n\nBevalt de integratie? Abonneer je op het kanaal: {abo_url} · Steunen: {linktree_url}"
       }
     },
     "abort": {
@@ -14,7 +14,7 @@
     "step": {
       "init": {
         "title": "Notification Center",
-        "description": "Versie {version}. {update_info}\n\nEen profiel bundelt een naam en een meldingsdoel. Wissel je van telefoon, dan verander je alleen het doel van het profiel - kaart en automatiseringen blijven ongewijzigd.",
+        "description": "Versie {version}. {update_info}\n\nEen profiel bundelt een naam en een meldingsdoel. Wissel je van telefoon, dan verander je alleen het doel van het profiel - kaart en automatiseringen blijven ongewijzigd.\n\nBevalt de integratie? Abonneer je op het kanaal: {abo_url} · Steunen: {linktree_url}",
         "menu_options": {
           "add_recipient": "Profiel toevoegen",
           "edit_recipient": "Profiel bewerken",

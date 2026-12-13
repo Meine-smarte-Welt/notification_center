@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · [🇫🇷 Français](README.fr.md) · 🇪🇸 Español
 
+[![Suscribirse en YouTube](https://img.shields.io/badge/YouTube-Suscribirse-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Seguir-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Seguir-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Seguir-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Leer-3b6642)](https://meinesmartewelt.de)
+[![Apoyar](https://img.shields.io/badge/Apoyar-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Notification Center
 
 <p align="center">
@@ -224,11 +231,13 @@ Los atributos grandes no se guardan en la base de datos a largo plazo.
 
 ## Indicación de versión y aviso de actualización
 
-La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.1 · Integración 1.2.1`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
+La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.2 · Integración 1.2.2`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
 
 ## Ajustes (engranaje)
 
 Orden fijo de los acordeones: **Versión de la aplicación** · **Orígenes** · **Opciones** (modo silencioso, entrega) · **Mantenimiento** (mensaje de prueba, confirmar todo, vaciar historial, cada uno con confirmación de dos clics) · **Eventos** (registro desde el inicio, sin contenido). Solo los administradores pueden cambiar cosas. Además, **Importaciones** (crear, editar y borrar reglas) y, por fuente, la **elección del nivel** por tipo de aviso y la **tarjeta emergente** (tarjeta Lovelace en YAML, pega simplemente el código del editor de tarjetas).
+
+Nuevo en 1.2.2: al final de los ajustes encontrarás «Dar opinión», «Proponer un deseo», la lista de funciones experimentales (ninguna por ahora) y la sección «Meine smarte Welt» (YouTube, redes sociales, blog, tickets, apoyar). La configuración y las opciones muestran una invitación a suscribirse.
 
 ## Widget de Android
 
@@ -245,6 +254,15 @@ Bajo la lista puedes montar scripts, blueprints de script y blueprints de automa
 - Los mensajes no contienen credenciales; textos, nombres y números de teléfono no llegan al registro ni al diagnóstico.
 - Las acciones arriesgadas piden dos clics en lugar de un diálogo del navegador.
 - El enlace de la versión solo se muestra si empieza por `https://github.com/`.
+
+## Opiniones y privacidad
+
+- Las opiniones van a `https://feedback.meinesmartewelt.de/`. **Solo se envía algo después de tu clic** en «Enviar».
+- La marca verde envía el proyecto, la versión, la clave de la función y la versión de Home Assistant. La ventana muestra antes exactamente estos datos.
+- La cruz roja, «Dar opinión» y «Proponer un deseo» abren la página en una ventana. **La ventana solo carga feedback.meinesmartewelt.de tras un clic.** Allí puedes añadir texto e imágenes.
+- No se envían automáticamente nombres, ID de entidades, direcciones ni registros.
+- Home Assistant recuerda en tus datos de usuario (`frontend/user_data`, clave `notification_center_feedback`) si ya diste tu opinión sobre una función, solo para la versión actual.
+- Tickets y ayuda: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Limitaciones conocidas
 
@@ -278,6 +296,12 @@ Bajo la lista puedes montar scripts, blueprints de script y blueprints de automa
 Cada `.py`, `.js` y `.yaml` empieza con una cabecera SHA256 (contenido desde la línea 2). Comprobar con `tail -n +2 archivo.py | sha256sum`. Las sumas de comprobación de los archivos JSON están en [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Historial de versiones
+
+### 1.2.2
+
+- Nuevo: **opiniones y «Meine smarte Welt»** al final de los ajustes (engranaje): «Dar opinión», «Proponer un deseo», lista de funciones experimentales (ninguna por ahora), enlaces al canal, redes sociales, blog, tickets y apoyo. Solo se envía algo tras tu clic.
+- Nuevo: invitación a suscribirse en la configuración y las opciones, botones y sección «Opiniones y privacidad» en el README, `EXPERIMENTELL.md` (ninguna función experimental por ahora), workflow de release.
+- Tras actualizar, reinicia Home Assistant y vacía la caché del navegador (Ctrl+F5)
 
 ### 1.2.1
 

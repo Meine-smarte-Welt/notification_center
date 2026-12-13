@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · 🇳🇱 Nederlands · [🇫🇷 Français](README.fr.md) · [🇪🇸 Español](README.es.md)
 
+[![Abonneren op YouTube](https://img.shields.io/badge/YouTube-Abonneren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Volgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Volgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Volgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lezen-3b6642)](https://meinesmartewelt.de)
+[![Steunen](https://img.shields.io/badge/Steunen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Notification Center
 
 <p align="center">
@@ -224,11 +231,13 @@ De grote attributen worden niet in de langetermijndatabase opgeslagen.
 
 ## Versieweergave en updatemelding
 
-De versie staat op drie plaatsen: in het tandwiel (App-versie), bovenaan in de kaarteditor (`Kaart 1.2.1 · Integratie 1.2.1`) en in het optiesdialoog. De integratie vraagt bij het starten en daarna elke 12 uur `api.github.com`. Nieuwe versie → oranje melding, „↑” bij het tandwiel; kaart en integratie met verschillende versie (browsercache) → ook oranje; GitHub onbereikbaar → „Controle niet mogelijk”, de kaart blijft gewoon werken.
+De versie staat op drie plaatsen: in het tandwiel (App-versie), bovenaan in de kaarteditor (`Kaart 1.2.2 · Integratie 1.2.2`) en in het optiesdialoog. De integratie vraagt bij het starten en daarna elke 12 uur `api.github.com`. Nieuwe versie → oranje melding, „↑” bij het tandwiel; kaart en integratie met verschillende versie (browsercache) → ook oranje; GitHub onbereikbaar → „Controle niet mogelijk”, de kaart blijft gewoon werken.
 
 ## Instellingen (tandwiel)
 
 Vaste volgorde van de accordeons: **App-versie** · **Bronnen** · **Opties** (stille modus, bezorging) · **Onderhoud** (testmelding, alles bevestigen, geschiedenis wissen, telkens met bevestiging met twee klikken) · **Gebeurtenissen** (log sinds de start, zonder inhoud). Alleen beheerders mogen wijzigen. Daarbij komen **Imports** (regels maken, bewerken, verwijderen) en per bron de **niveaukeuze** per meldingstype en de **popupkaart** (Lovelace-kaart als YAML, plak gewoon de code uit de kaarteditor).
+
+Nieuw in 1.2.2: onderaan de instellingen vind je “Feedback geven”, “Wens voorstellen”, de lijst van experimentele functies (momenteel geen) en het gedeelte “Meine smarte Welt” (YouTube, sociale media, blog, tickets, steunen). Instellen en opties tonen een abonneerhint.
 
 ## Android-widget
 
@@ -245,6 +254,15 @@ Onder de lijst kun je scripts, script-blueprints en automatiserings-blueprints s
 - Meldingen bevatten geen inloggegevens; teksten, namen en telefoonnummers komen niet in het log of de diagnose.
 - Riskante acties vragen twee klikken in plaats van een browserdialoog.
 - De releaselink wordt alleen getoond als hij met `https://github.com/` begint.
+
+## Feedback en privacy
+
+- Feedback gaat naar `https://feedback.meinesmartewelt.de/`. Er wordt **alleen na jouw klik** op "Verzenden" verstuurd.
+- Het groene vinkje stuurt project, versie, functiesleutel en de Home Assistant-versie. Het venster toont vooraf precies deze gegevens.
+- Het rode kruisje, "Feedback geven" en "Wens voorstellen" openen de pagina in een venster. **De pop-up laadt feedback.meinesmartewelt.de pas na een klik.** Daar kun je tekst en afbeeldingen toevoegen.
+- Er worden geen namen, entiteit-ID's, adressen of logboeken automatisch meegestuurd.
+- Of je al feedback over een functie hebt gegeven, onthoudt Home Assistant in je gebruikersgegevens (`frontend/user_data`, sleutel `notification_center_feedback`), alleen voor de huidige versie.
+- Tickets en hulp: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Bekende beperkingen
 
@@ -278,6 +296,12 @@ Onder de lijst kun je scripts, script-blueprints en automatiserings-blueprints s
 Elke `.py`, `.js` en `.yaml` begint met een SHA256-header (inhoud vanaf regel 2). Controleren met `tail -n +2 bestand.py | sha256sum`. De controlesommen van de JSON-bestanden staan in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Versiegeschiedenis
+
+### 1.2.2
+
+- Nieuw: **feedback en “Meine smarte Welt”** onderaan de instellingen (tandwiel): “Feedback geven”, “Wens voorstellen”, lijst van experimentele functies (momenteel geen), links naar kanaal, sociale media, blog, tickets en steunen. Er wordt pas na jouw klik iets verstuurd.
+- Nieuw: abonneerhint in de dialoog voor instellen en opties, knoppen en sectie “Feedback en privacy” in de README, `EXPERIMENTELL.md` (momenteel geen experimentele functies), release-workflow.
+- Na de update Home Assistant herstarten en de browsercache wissen (Ctrl+F5)
 
 ### 1.2.1
 

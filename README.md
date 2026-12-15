@@ -235,7 +235,7 @@ Die großen Attribute werden nicht in der Langzeitdatenbank gespeichert.
 
 ## Versionsanzeige und Update-Hinweis
 
-Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.3 · Integration 1.2.3`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
+Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.4 · Integration 1.2.4`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
 
 ## Einstellungen (Zahnrad)
 
@@ -300,6 +300,11 @@ Unter der Liste lassen sich Scripts, Script-Blueprints und Automations-Blueprint
 Jede `.py`, `.js` und `.yaml` beginnt mit einem SHA256-Header (Inhalt ab Zeile 2). Prüfen mit `tail -n +2 datei.py | sha256sum`. Die Prüfsummen der JSON-Dateien stehen in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Versionshistorie
+
+### 1.2.4
+
+- Verbessert: **Seite lädt schneller bei sehr vielen Meldungen.** Die Karte zeichnet zunächst 100 Zeilen; „Weitere 100 anzeigen“ holt den nächsten Block. Filter, Zähler, Suche und Gruppierung berücksichtigen weiterhin alle Meldungen.
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.3
 

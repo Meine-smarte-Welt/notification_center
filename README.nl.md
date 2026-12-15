@@ -231,7 +231,7 @@ De grote attributen worden niet in de langetermijndatabase opgeslagen.
 
 ## Versieweergave en updatemelding
 
-De versie staat op drie plaatsen: in het tandwiel (App-versie), bovenaan in de kaarteditor (`Kaart 1.2.3 · Integratie 1.2.3`) en in het optiesdialoog. De integratie vraagt bij het starten en daarna elke 12 uur `api.github.com`. Nieuwe versie → oranje melding, „↑” bij het tandwiel; kaart en integratie met verschillende versie (browsercache) → ook oranje; GitHub onbereikbaar → „Controle niet mogelijk”, de kaart blijft gewoon werken.
+De versie staat op drie plaatsen: in het tandwiel (App-versie), bovenaan in de kaarteditor (`Kaart 1.2.4 · Integratie 1.2.4`) en in het optiesdialoog. De integratie vraagt bij het starten en daarna elke 12 uur `api.github.com`. Nieuwe versie → oranje melding, „↑” bij het tandwiel; kaart en integratie met verschillende versie (browsercache) → ook oranje; GitHub onbereikbaar → „Controle niet mogelijk”, de kaart blijft gewoon werken.
 
 ## Instellingen (tandwiel)
 
@@ -296,6 +296,11 @@ Onder de lijst kun je scripts, script-blueprints en automatiserings-blueprints s
 Elke `.py`, `.js` en `.yaml` begint met een SHA256-header (inhoud vanaf regel 2). Controleren met `tail -n +2 bestand.py | sha256sum`. De controlesommen van de JSON-bestanden staan in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Versiegeschiedenis
+
+### 1.2.4
+
+- Verbeterd: **de pagina laadt sneller bij zeer veel meldingen.** De kaart tekent eerst 100 regels; “Nog 100 tonen” voegt het volgende blok toe. Filters, tellers, zoeken en groeperen gebruiken nog steeds alle meldingen.
+- Start Home Assistant na de update opnieuw en leeg de browsercache (Ctrl+F5)
 
 ### 1.2.3
 

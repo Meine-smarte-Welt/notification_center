@@ -231,7 +231,7 @@ Los atributos grandes no se guardan en la base de datos a largo plazo.
 
 ## Indicación de versión y aviso de actualización
 
-La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.3 · Integración 1.2.3`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
+La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.4 · Integración 1.2.4`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
 
 ## Ajustes (engranaje)
 
@@ -296,6 +296,11 @@ Bajo la lista puedes montar scripts, blueprints de script y blueprints de automa
 Cada `.py`, `.js` y `.yaml` empieza con una cabecera SHA256 (contenido desde la línea 2). Comprobar con `tail -n +2 archivo.py | sha256sum`. Las sumas de comprobación de los archivos JSON están en [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Historial de versiones
+
+### 1.2.4
+
+- Mejorado: **la página carga más rápido con muchísimos mensajes.** La tarjeta dibuja primero 100 filas; «Mostrar 100 más» añade el siguiente bloque. Filtros, contadores, búsqueda y agrupación siguen abarcando todos los mensajes.
+- Tras la actualización, reinicia Home Assistant y vacía la caché del navegador (Ctrl+F5)
 
 ### 1.2.3
 

@@ -1,8 +1,8 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3548a6ee144ca35cf2c1cfdf841788bcf4cebfff0ef2f4495a1c4e99761c927a
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): bdfa4d0338a6091020dd7fd6e593f647cb5a41dea541363b5a5b6e173cfe2ffd
 """Konstanten für das Notification Center."""
 
 DOMAIN = "notification_center"
-VERSION = "1.2.3"
+VERSION = "1.2.4"
 
 # Hinweis mit Abo-Link und Linktree in Einrichtung und Optionen (Regelwerk 12, Teil 0.13).
 YOUTUBE_URL = "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1"

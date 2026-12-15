@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 73d614ab7601dbd0623a900882c97fcea073b0612f195b4c053a290c280628b1
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): cb5d5d3b2ded08e607df88f832697c05d8307436059c9ee792e2b914152339ad
 /**
  * notification-center-card
  *
@@ -21,7 +21,7 @@
  * Der Profil-Sensor (entities.recipients) liefert die Empfänger-Profile.
  */
 
-const CARD_VERSION = "1.2.3";
+const CARD_VERSION = "1.2.4";
 
 // --- Rückmeldung, experimentelle Funktionen und „Meine smarte Welt“ (seit 1.3.0) ------
 /* Rückmeldeknöpfe für die Karten von „Meine smarte Welt“ – übernommen aus der Vorlage
@@ -357,6 +357,8 @@ function mswAnbindung(karte, cfg) {
 const MSW_PROJEKT = "notification_center";
 const EXPERIMENTAL = [];
 const DEFAULT_TITLE = "Notification Center";
+// So viele Zeilen zeichnet die Karte je Block.
+const PAGE_ROWS = 100;
 const DEFAULT_ICON = "mdi:bell-badge-outline";
 const DEFAULT_MESSAGES_ENTITY = "sensor.notification_center_meldungen";
 
@@ -409,6 +411,7 @@ const I18N = {
     "banner_update": "Neue Version {v} verfügbar.",
     "msg_none": "Keine Meldungen",
     "msg_no_history": "Noch kein Verlauf",
+    "show_more": "Weitere {n} anzeigen ({rest} ausgeblendet)",
     "ack": "Quittieren",
     "ack_all": "Alle quittieren",
     "acked_n": "{n} Meldungen quittiert",
@@ -626,6 +629,7 @@ const I18N = {
     "banner_update": "New version {v} available.",
     "msg_none": "No messages",
     "msg_no_history": "No history yet",
+    "show_more": "Show {n} more ({rest} hidden)",
     "ack": "Acknowledge",
     "ack_all": "Acknowledge all",
     "acked_n": "{n} messages acknowledged",
@@ -843,6 +847,7 @@ const I18N = {
     "banner_update": "Nieuwe versie {v} beschikbaar.",
     "msg_none": "Geen meldingen",
     "msg_no_history": "Nog geen geschiedenis",
+    "show_more": "Nog {n} tonen ({rest} verborgen)",
     "ack": "Bevestigen",
     "ack_all": "Alles bevestigen",
     "acked_n": "{n} meldingen bevestigd",
@@ -1060,6 +1065,7 @@ const I18N = {
     "banner_update": "Nouvelle version {v} disponible.",
     "msg_none": "Aucun message",
     "msg_no_history": "Pas encore d’historique",
+    "show_more": "Afficher {n} de plus ({rest} masquées)",
     "ack": "Acquitter",
     "ack_all": "Tout acquitter",
     "acked_n": "{n} messages acquittés",
@@ -1277,6 +1283,7 @@ const I18N = {
     "banner_update": "Nueva versión {v} disponible.",
     "msg_none": "Sin mensajes",
     "msg_no_history": "Aún sin historial",
+    "show_more": "Mostrar {n} más ({rest} ocultos)",
     "ack": "Confirmar",
     "ack_all": "Confirmar todo",
     "acked_n": "{n} mensajes confirmados",
@@ -2191,12 +2198,34 @@ class NotificationCenterCard extends HTMLElement {
     return maxRows > 0 ? sorted.slice(0, maxRows) : sorted;
   }
 
+  // Sehr lange Listen blockweise zeichnen: Tausende Zeilen auf einmal bremsen den Seitenaufbau stark.
+  // Wechselt Tab, Filter, Suche, Sortierung oder Gruppierung, beginnt die Liste wieder beim ersten Block.
+  _rowLimit() {
+    const tab = this._activeTab;
+    const view = [tab, this._activeFilter[tab] || "all", this._search.trim(), this._sort, this._groupBy(tab)].join("|");
+    if (view !== this._limitView) {
+      this._limitView = view;
+      this._limit = PAGE_ROWS;
+    }
+    return this._limit;
+  }
+
   _listHtml(activeDef) {
     const items = this._visibleItems();
+    const limit = this._rowLimit();
     if (items.length) {
       const mode = this._groupBy(this._activeTab);
-      if (mode === "none") return items.map((item) => this._renderRow(this._activeTab, activeDef, item)).join("");
-      return this._groupedHtml(this._activeTab, activeDef, mode, items);
+      const budget = { left: limit, hidden: 0 };
+      let html;
+      if (mode === "none") {
+        budget.hidden = Math.max(0, items.length - limit);
+        html = items.slice(0, limit).map((item) => this._renderRow(this._activeTab, activeDef, item)).join("");
+      } else {
+        html = this._groupedHtml(this._activeTab, activeDef, mode, items, budget);
+      }
+      if (!budget.hidden) return html;
+      const label = this._t("show_more", { n: Math.min(PAGE_ROWS, budget.hidden), rest: budget.hidden });
+      return `${html}<button class="more" data-more="1">${escapeHtml(label)}</button>`;
     }
     const inHistory = this._activeTab === "messages" && this._activeFilter.messages === "history";
     const text = this._activeTab === "messages" ? this._t(inHistory ? "msg_no_history" : "msg_none") : this._t("none_open");
@@ -2246,7 +2275,7 @@ class NotificationCenterCard extends HTMLElement {
     return { id: domain, label: this._niceDomain(domain) || other, lead: domain ? this._srcLogo(domain, null) : "" };
   }
 
-  _groupedHtml(key, def, mode, items) {
+  _groupedHtml(key, def, mode, items, budget) {
     const groups = new Map();
     items.forEach((item) => {
       const info = this._groupOf(key, mode, item);
@@ -2265,6 +2294,12 @@ class NotificationCenterCard extends HTMLElement {
       .map((group) => {
         const gkey = `${key}|${mode}|${group.id}`;
         const collapsed = this._groupCollapsed.has(gkey);
+        let rows = [];
+        if (!collapsed) {
+          rows = group.items.slice(0, Math.max(0, budget.left));
+          budget.left -= rows.length;
+          budget.hidden += group.items.length - rows.length;
+        }
         return `
       <div class="group">
         <div class="group-head" role="button" tabindex="0" aria-expanded="${collapsed ? "false" : "true"}" data-group-toggle="${escapeHtml(gkey)}">
@@ -2273,7 +2308,7 @@ class NotificationCenterCard extends HTMLElement {
           <span class="grow">${escapeHtml(group.label)}</span>
           <span class="badge">${group.items.length}</span>
         </div>
-        ${collapsed ? "" : group.items.map((item) => this._renderRow(key, def, item)).join("")}
+        ${rows.map((item) => this._renderRow(key, def, item)).join("")}
       </div>`;
       })
       .join("");
@@ -2532,6 +2567,11 @@ class NotificationCenterCard extends HTMLElement {
   }
 
   _onRowClick(ev, listEl) {
+    if (ev.target && ev.target.closest && ev.target.closest("[data-more]")) {
+      this._limit += PAGE_ROWS;
+      this._render();
+      return;
+    }
     const rowEl = ev.target && ev.target.closest ? ev.target.closest(".row") : null;
     if (!rowEl || !listEl.contains(rowEl)) return;
     const category = rowEl.getAttribute("data-category");
@@ -3856,6 +3896,11 @@ class NotificationCenterCard extends HTMLElement {
       }
       .row-action:hover { background: rgba(0,0,0,0.06); }
       .row-action[disabled] { opacity: 0.4; cursor: default; }
+      .more {
+        display: block; width: 100%; margin: 8px 0; padding: 10px; cursor: pointer;
+        background: none; border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px;
+        color: var(--primary-color, #03a9f4); font: inherit;
+      }
       .empty {
         display: flex;
         flex-direction: column;

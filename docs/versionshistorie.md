@@ -1,6 +1,11 @@
 # Versionshistorie
 
-> Neueste Version zuerst. Die Einträge 1.2.3, 1.2.2, 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+> Neueste Version zuerst. Die Einträge 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+
+### 1.2.4 - Seite lädt schneller bei sehr vielen Meldungen
+
+- **Verbessert:** Die Karte zeichnet Listen blockweise (`PAGE_ROWS` = 100) mit Knopf „Weitere anzeigen“; Tab, Filter, Suche, Sortierung und Gruppierung beginnen wieder beim ersten Block. Zähler gelten für alle Meldungen
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.3 - Schneller bei vielen Meldungen
 

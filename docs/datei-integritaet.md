@@ -4,7 +4,7 @@ JSON-Dateien haben keine Kommentare, daher stehen ihre SHA256-Prüfsummen (über
 
 | Datei | SHA256 |
 |---|---|
-| `custom_components/notification_center/manifest.json` | `7a48710ef881c4d7338818fca91a3168f8b5dae29c5e5a7fdd0955e7d5ecc7f3` |
+| `custom_components/notification_center/manifest.json` | `054a574215216d7198544e6f47ba76c9eb75bbe59a5d78d18635e04b75ada68e` |
 | `custom_components/notification_center/strings.json` | `dfdb76c5009513765f9dba2014d697898a1d32e69e3662e424319bedb824792f` |
 | `custom_components/notification_center/translations/de.json` | `58896c1c4c565a24a159429b59bc8c983e25639c2c9d462b7fd8475e192f2dab` |
 | `custom_components/notification_center/translations/en.json` | `dfdb76c5009513765f9dba2014d697898a1d32e69e3662e424319bedb824792f` |

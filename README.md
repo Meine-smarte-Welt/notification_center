@@ -235,7 +235,7 @@ Die großen Attribute werden nicht in der Langzeitdatenbank gespeichert.
 
 ## Versionsanzeige und Update-Hinweis
 
-Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.2 · Integration 1.2.2`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
+Die Version steht an drei Stellen: im Zahnrad (App-Version), oben im Karten-Editor (`Karte 1.2.3 · Integration 1.2.3`) und im Optionen-Dialog. Die Integration fragt beim Start und danach alle 12 Stunden `api.github.com` ab. Neue Version → orange Hinweis, „↑“ am Zahnrad; Karte und Integration mit unterschiedlicher Version (Browser-Cache) → ebenfalls orange; GitHub nicht erreichbar → „Prüfung nicht möglich“, die Karte läuft normal weiter.
 
 ## Einstellungen (Zahnrad)
 
@@ -300,6 +300,13 @@ Unter der Liste lassen sich Scripts, Script-Blueprints und Automations-Blueprint
 Jede `.py`, `.js` und `.yaml` beginnt mit einem SHA256-Header (Inhalt ab Zeile 2). Prüfen mit `tail -n +2 datei.py | sha256sum`. Die Prüfsummen der JSON-Dateien stehen in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Versionshistorie
+
+### 1.2.3
+
+- Verbessert: **Schneller bei vielen Meldungen.** Treffen viele Meldungen kurz hintereinander ein (z. B. wenn eine Integration beim Start Hunderte Meldungen sendet), aktualisiert das Backend die Sensoren nur noch einmal je halbe Sekunde statt bei jeder einzelnen Meldung. Vorher baute jede Meldung alle Sensor-Attribute (Meldungen, Quellen, Verlauf) komplett neu auf und schickte sie an alle offenen Browser. Die erste Änderung wird weiterhin sofort angezeigt.
+- Verbessert: Die YAML-Darstellung der Popup-Karten wird zwischengespeichert, statt bei jedem Aufbau neu erzeugt zu werden.
+- Verbessert: Die Karte zeichnet bei mehreren Änderungen im selben Bildaufbau nur einmal neu, und Klicks auf Zeilen laufen über einen gemeinsamen Listener (vorher je Zeile ein Listener mit Suche in der ganzen Liste).
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.2
 

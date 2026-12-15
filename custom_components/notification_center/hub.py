@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): d2abe3c3df27a0922d220706716ae21a94d5715a3879fabb67b9b1c739e63c5d
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 90c5c45570bd3a70ec6b07cd9f5e7455a5eee218686098f868258d8ae1a7196a
 """Zentrale des Notification Center: Meldungen der Integrationen sammeln.
 
 Empfängt die vier Ereignisse der Schnittstelle (Schema 1, siehe README):
@@ -90,6 +90,7 @@ _LOGGER = logging.getLogger(__name__)
 
 STORE_VERSION = 1
 SAVE_DELAY = 5
+CHANGE_WINDOW = 0.5  # Sekunden: Änderungen innerhalb dieses Fensters ergeben nur einen Sensor-Neuaufbau
 LOG_SIZE = 40
 MAX_TEXT = 200
 MAX_DATA_BYTES = 1024
@@ -211,6 +212,10 @@ class NotificationHub:
         self._muting = False
         self._muted: set[str] = set()
         self._mute_handle: CALLBACK_TYPE | None = None
+        # Bündelung der Sensor-Aktualisierung (siehe _changed)
+        self._change_handle: CALLBACK_TYPE | None = None
+        self._change_pending = False
+        self._yaml_cache: dict[str, str] = {}
 
     # ------------------------------------------------------------------
     # Lebenszyklus
@@ -307,6 +312,10 @@ class NotificationHub:
         if self._mute_handle:
             self._mute_handle()
             self._mute_handle = None
+        if self._change_handle:
+            self._change_handle()
+            self._change_handle = None
+        self._change_pending = False
         self._stop_inbound()
         if self._import_unsub:
             self._import_unsub()
@@ -1142,9 +1151,27 @@ class NotificationHub:
     # ------------------------------------------------------------------
     @callback
     def _changed(self, save: bool = True) -> None:
+        """Speichern vormerken und die Sensoren aktualisieren.
+
+        Die erste Änderung aktualisiert sofort. Weitere Änderungen innerhalb von
+        ``CHANGE_WINDOW`` Sekunden (z. B. Hunderte Meldungen beim Start einer Integration)
+        werden zu einer einzigen Aktualisierung am Ende des Fensters zusammengefasst.
+        Vorher baute jede einzelne Meldung alle Sensor-Attribute komplett neu auf.
+        """
         if save:
             self._store.async_delay_save(self._store_data, SAVE_DELAY)
+        if self._change_handle is not None:
+            self._change_pending = True
+            return
         async_dispatcher_send(self.hass, SIGNAL_UPDATED)
+        self._change_handle = async_call_later(self.hass, CHANGE_WINDOW, self._end_change_window)
+
+    @callback
+    def _end_change_window(self, _now_: datetime) -> None:
+        self._change_handle = None
+        if self._change_pending:
+            self._change_pending = False
+            self._changed(save=False)
 
     def _store_data(self) -> dict[str, Any]:
         return {
@@ -1197,6 +1224,21 @@ class NotificationHub:
         ranked.sort(key=lambda m: order.get(m["severity"], 9))
         return [self._item(m) for m in ranked]
 
+    def _card_yaml_cached(self, card: dict[str, Any] | None) -> str:
+        """YAML-Text einer Popup-Karte; ändert sich selten, daher zwischengespeichert."""
+        if not card:
+            return ""
+        try:
+            key = json.dumps(card, sort_keys=True)
+        except (TypeError, ValueError):
+            return self.card_to_yaml(card)
+        cached = self._yaml_cache.get(key)
+        if cached is None:
+            if len(self._yaml_cache) >= 64:
+                self._yaml_cache.clear()
+            cached = self._yaml_cache[key] = self.card_to_yaml(card)
+        return cached
+
     def sources_snapshot(self) -> list[dict[str, Any]]:
         order = {s: i for i, s in enumerate(SEVERITIES)}
         counts: dict[tuple[str, str, str], int] = {}
@@ -1206,6 +1248,7 @@ class NotificationHub:
         result = []
         for (source, entry_id), src in sorted(self.sources.items(), key=lambda kv: kv[1]["name"].casefold()):
             types = sorted(src["types"].values(), key=lambda t: order[t["severity"]])
+            card = self.card_for(source, src)
             result.append(
                 {
                     "source": source,
@@ -1217,8 +1260,8 @@ class NotificationHub:
                     "seen": (source, entry_id) in self._seen,
                     "domain": src.get("domain") or source,
                     "imported": bool(src.get("imported")),
-                    "card": self.card_for(source, src),
-                    "card_yaml": self.card_to_yaml(self.card_for(source, src)),
+                    "card": card,
+                    "card_yaml": self._card_yaml_cached(card),
                     "card_custom": source in self.prefs["cards"],
                     "types": [
                         {

@@ -231,7 +231,7 @@ The large attributes are not stored in the long-term database.
 
 ## Version display and update notice
 
-The version appears in three places: in the cog (App version), at the top of the card editor (`Card 1.2.2 · Integration 1.2.2`) and in the options dialog. The integration asks `api.github.com` at start and every 12 hours. New version → orange notice, “↑” at the cog; card and integration with different versions (browser cache) → also orange; GitHub unreachable → “Check not possible”, the card keeps working.
+The version appears in three places: in the cog (App version), at the top of the card editor (`Card 1.2.3 · Integration 1.2.3`) and in the options dialog. The integration asks `api.github.com` at start and every 12 hours. New version → orange notice, “↑” at the cog; card and integration with different versions (browser cache) → also orange; GitHub unreachable → “Check not possible”, the card keeps working.
 
 ## Settings (cog)
 
@@ -296,6 +296,13 @@ Below the list you can click together scripts, script blueprints and automation 
 Every `.py`, `.js` and `.yaml` starts with a SHA256 header (content from line 2). Verify with `tail -n +2 file.py | sha256sum`. Checksums of the JSON files are in [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Version history
+
+### 1.2.3
+
+- Improved: **Faster with many messages.** When many messages arrive within a short time (for example an integration sending hundreds of messages at startup), the backend now updates the sensors only once per half second instead of once per message. Before, every message rebuilt all sensor attributes (messages, sources, history) and sent them to every open browser. The first change is still shown immediately.
+- Improved: the YAML view of popup cards is cached instead of being regenerated on every rebuild.
+- Improved: the card redraws only once when several changes arrive in the same frame, and row clicks use one shared listener (before: one listener per row, each searching the whole list).
+- After the update restart Home Assistant and clear the browser cache (Ctrl+F5)
 
 ### 1.2.2
 

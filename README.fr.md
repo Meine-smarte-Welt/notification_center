@@ -231,7 +231,7 @@ Les grands attributs ne sont pas stockés dans la base de données à long terme
 
 ## Affichage de la version et avis de mise à jour
 
-La version apparaît à trois endroits : dans la roue dentée (Version de l’application), en haut de l’éditeur de la carte (`Carte 1.2.2 · Intégration 1.2.2`) et dans la boîte de dialogue des options. L’intégration interroge `api.github.com` au démarrage puis toutes les 12 heures. Nouvelle version → avis orange, « ↑ » sur la roue dentée ; carte et intégration de versions différentes (cache du navigateur) → orange aussi ; GitHub inaccessible → « Vérification impossible », la carte continue de fonctionner.
+La version apparaît à trois endroits : dans la roue dentée (Version de l’application), en haut de l’éditeur de la carte (`Carte 1.2.3 · Intégration 1.2.3`) et dans la boîte de dialogue des options. L’intégration interroge `api.github.com` au démarrage puis toutes les 12 heures. Nouvelle version → avis orange, « ↑ » sur la roue dentée ; carte et intégration de versions différentes (cache du navigateur) → orange aussi ; GitHub inaccessible → « Vérification impossible », la carte continue de fonctionner.
 
 ## Paramètres (roue dentée)
 
@@ -296,6 +296,13 @@ Sous la liste, tu peux assembler des scripts, des blueprints de script et des bl
 Chaque `.py`, `.js` et `.yaml` commence par un en-tête SHA256 (contenu à partir de la ligne 2). Vérifier avec `tail -n +2 fichier.py | sha256sum`. Les sommes de contrôle des fichiers JSON sont dans [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Historique des versions
+
+### 1.2.3
+
+- Amélioré : **plus rapide avec beaucoup de messages.** Lorsque de nombreux messages arrivent en peu de temps (par exemple une intégration qui envoie des centaines de messages au démarrage), le backend ne met plus les capteurs à jour qu’une fois par demi-seconde au lieu d’une fois par message. Auparavant, chaque message reconstruisait tous les attributs des capteurs (messages, sources, historique) et les envoyait à chaque navigateur ouvert. La première modification reste affichée immédiatement.
+- Amélioré : l’affichage YAML des cartes popup est mis en cache au lieu d’être régénéré à chaque reconstruction.
+- Amélioré : la carte ne se redessine qu’une fois quand plusieurs changements arrivent dans la même image, et les clics sur les lignes passent par un seul écouteur partagé (avant : un écouteur par ligne, qui parcourait toute la liste).
+- Après la mise à jour, redémarrer Home Assistant et vider le cache du navigateur (Ctrl+F5)
 
 ### 1.2.2
 

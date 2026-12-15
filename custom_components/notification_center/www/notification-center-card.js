@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 1f61fadc96dd3b21705fffcdf38bb9dbf1fe2d612e03818bc585dc9327b57370
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 73d614ab7601dbd0623a900882c97fcea073b0612f195b4c053a290c280628b1
 /**
  * notification-center-card
  *
@@ -21,7 +21,7 @@
  * Der Profil-Sensor (entities.recipients) liefert die Empfänger-Profile.
  */
 
-const CARD_VERSION = "1.2.2";
+const CARD_VERSION = "1.2.3";
 
 // --- Rückmeldung, experimentelle Funktionen und „Meine smarte Welt“ (seit 1.3.0) ------
 /* Rückmeldeknöpfe für die Karten von „Meine smarte Welt“ – übernommen aus der Vorlage
@@ -1717,7 +1717,20 @@ class NotificationCenterCard extends HTMLElement {
     // Nur neu zeichnen, wenn sich etwas Sichtbares geändert hat. Home Assistant meldet hass bei
     // jeder Zustandsänderung im ganzen System; ein Neuzeichnen setzte sonst die Scrollbalken zurück.
     if (!changed) return;
-    this._render();
+    this._scheduleRender();
+  }
+
+  // Mehrere hass-Änderungen im selben Frame (z. B. beim Start einer Integration) ergeben nur ein Neuzeichnen.
+  _scheduleRender() {
+    if (this._renderQueued) return;
+    this._renderQueued = true;
+    requestAnimationFrame(() => {
+      this._renderQueued = false;
+      if (!this._config || !this._hass) return;
+      if (this._isSearchFocused()) { this._updateList(); return; }
+      if (this._isFormFieldFocused()) return;
+      this._render();
+    });
   }
 
   _watchedEntityIds() {
@@ -2510,24 +2523,28 @@ class NotificationCenterCard extends HTMLElement {
         }
       });
     });
-    root.querySelectorAll(".row").forEach((rowEl) => {
-      const category = rowEl.getAttribute("data-category");
-      const itemId = rowEl.getAttribute("data-item-id");
-      const pool = category === "messages" ? this._itemsFor(category).concat(this._historyItems()) : this._itemsFor(category);
-      const item = pool.find((candidate) => (candidate.id || candidate.entity_id || candidate.issue_id) === itemId);
-      if (!item) return;
+    // Ein einziger Listener für alle Zeilen (vorher je Zeile ein Listener samt Suche in der Liste: O(n²)).
+    const listEl = root.querySelector(".list");
+    if (listEl && !listEl.__ncRowsBound) {
+      listEl.__ncRowsBound = true;
+      listEl.addEventListener("click", (ev) => this._onRowClick(ev, listEl));
+    }
+  }
 
-      rowEl.addEventListener("click", (ev) => {
-        if (ev.target.closest("[data-action]")) return;
-        this._detailItem = item;
-        this._render();
-      });
-
-      const actionButton = rowEl.querySelector("[data-action]");
-      if (actionButton) {
-        actionButton.addEventListener("click", (ev) => this._handleAction(category, item, ev));
-      }
-    });
+  _onRowClick(ev, listEl) {
+    const rowEl = ev.target && ev.target.closest ? ev.target.closest(".row") : null;
+    if (!rowEl || !listEl.contains(rowEl)) return;
+    const category = rowEl.getAttribute("data-category");
+    const itemId = rowEl.getAttribute("data-item-id");
+    const pool = category === "messages" ? this._itemsFor(category).concat(this._historyItems()) : this._itemsFor(category);
+    const item = pool.find((candidate) => (candidate.id || candidate.entity_id || candidate.issue_id) === itemId);
+    if (!item) return;
+    if (ev.target.closest("[data-action]")) {
+      this._handleAction(category, item, ev);
+      return;
+    }
+    this._detailItem = item;
+    this._render();
   }
 
   _attachPopupListeners() {

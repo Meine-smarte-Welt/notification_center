@@ -1,6 +1,12 @@
 # Versionshistorie
 
-> Neueste Version zuerst. Die Einträge 1.2.2, 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+> Neueste Version zuerst. Die Einträge 1.2.3, 1.2.2, 1.2.1, 1.2.0 und 1.0.0 stehen auch in den fünf README-Dateien.
+
+### 1.2.3 - Schneller bei vielen Meldungen
+
+- **Verbessert:** Treffen viele Meldungen kurz hintereinander ein, aktualisiert das Backend die Sensoren nur noch einmal je halbe Sekunde (`CHANGE_WINDOW`) statt bei jeder Meldung; die erste Änderung erscheint weiterhin sofort. Vorher löste jede Meldung einen kompletten Neuaufbau aller Attribute (Meldungen, Quellen, Verlauf, YAML) samt Schreiben des Zustands an alle Browser aus, das wuchs quadratisch mit der Zahl der Meldungen
+- **Verbessert:** YAML-Text der Popup-Karten wird zwischengespeichert; die Karte zeichnet bei mehreren Änderungen im selben Bildaufbau nur einmal neu; Zeilen-Klicks über einen gemeinsamen Listener
+- Nach dem Update Home Assistant neu starten und den Browser-Cache leeren (Strg+F5)
 
 ### 1.2.2 - Rückmeldung und „Meine smarte Welt“ in der Karte
 

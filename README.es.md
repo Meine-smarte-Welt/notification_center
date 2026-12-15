@@ -231,7 +231,7 @@ Los atributos grandes no se guardan en la base de datos a largo plazo.
 
 ## Indicación de versión y aviso de actualización
 
-La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.2 · Integración 1.2.2`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
+La versión aparece en tres lugares: en el engranaje (Versión de la aplicación), arriba en el editor de la tarjeta (`Tarjeta 1.2.3 · Integración 1.2.3`) y en el diálogo de opciones. La integración consulta `api.github.com` al iniciar y luego cada 12 horas. Nueva versión → aviso naranja, «↑» en el engranaje; tarjeta e integración con versiones distintas (caché del navegador) → también naranja; GitHub inaccesible → «Comprobación no posible», la tarjeta sigue funcionando.
 
 ## Ajustes (engranaje)
 
@@ -296,6 +296,13 @@ Bajo la lista puedes montar scripts, blueprints de script y blueprints de automa
 Cada `.py`, `.js` y `.yaml` empieza con una cabecera SHA256 (contenido desde la línea 2). Comprobar con `tail -n +2 archivo.py | sha256sum`. Las sumas de comprobación de los archivos JSON están en [docs/datei-integritaet.md](docs/datei-integritaet.md).
 
 ## Historial de versiones
+
+### 1.2.3
+
+- Mejorado: **más rápido con muchos mensajes.** Cuando llegan muchos mensajes en poco tiempo (por ejemplo, una integración que envía cientos de mensajes al arrancar), el backend actualiza los sensores solo una vez cada medio segundo en lugar de una vez por mensaje. Antes, cada mensaje reconstruía todos los atributos de los sensores (mensajes, fuentes, historial) y los enviaba a cada navegador abierto. El primer cambio se sigue mostrando de inmediato.
+- Mejorado: la vista YAML de las tarjetas emergentes se guarda en caché en lugar de generarse de nuevo en cada reconstrucción.
+- Mejorado: la tarjeta se redibuja una sola vez cuando llegan varios cambios en el mismo fotograma, y los clics en las filas usan un único oyente compartido (antes: un oyente por fila que recorría toda la lista).
+- Tras la actualización, reinicia Home Assistant y vacía la caché del navegador (Ctrl+F5)
 
 ### 1.2.2
 
